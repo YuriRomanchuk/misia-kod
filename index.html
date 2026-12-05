@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Місія: Код</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&family=Roboto+Condensed:wght@400;700&display=swap">
+<style>
+:root{--bg:#e6e0c6;--card:#f2eed9;--ink:#1e2412;--bd:#1e2412;--mut:#5c6142;--pri:#4a5a24;--onpri:#f2eed9;--hero:#3f4c20;--acc:#d4570f;--onacc:#fff;--ok:#2c7a2c;--bad:#b3261e;--line:#c4bd9a;--map:#ebe6cd;--sw:rgba(232,116,42,.55);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#181c11;--card:#222816;--ink:#ebe6c9;--bd:#4d5a30;--mut:#aaa88a;--pri:#8aa23f;--onpri:#12160a;--hero:#2b3319;--acc:#f0903a;--onacc:#1b1000;--ok:#93d46f;--bad:#ff8a78;--line:#3a4426;--map:#1d2214}}
+:root[data-theme="dark"]{--bg:#181c11;--card:#222816;--ink:#ebe6c9;--bd:#4d5a30;--mut:#aaa88a;--pri:#8aa23f;--onpri:#12160a;--hero:#2b3319;--acc:#f0903a;--onacc:#1b1000;--ok:#93d46f;--bad:#ff8a78;--line:#3a4426;--map:#1d2214}
+*,*:before,*:after{box-sizing:inherit}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Roboto Condensed","Arial Narrow",Arial,sans-serif;font-size:18px;line-height:1.5}
+#app{max-width:680px;margin:0 auto;padding:16px}
+h1,h2,h3{font-family:"Russo One",Impact,"Arial Black",sans-serif;font-weight:400;margin:.2em 0;line-height:1.1}
+h1{font-size:2.2rem}h2{font-size:1.6rem}h3{font-size:1.1rem}
+.hero{background:var(--hero);color:#f2eed9;padding:24px 100px 30px 20px;margin-bottom:16px;position:relative;overflow:hidden;border-radius:3px}
+.hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:repeating-linear-gradient(135deg,var(--acc) 0 10px,#1e2412 10px 20px)}
+.hero p{margin:.6em 0 0;opacity:.9}
+.hs{position:absolute;right:10px;top:50%;transform:translateY(-55%);width:84px}
+.card{background:var(--card);border:2px solid var(--bd);border-radius:3px;padding:16px;margin:14px 0}
+.brief{border-left:8px solid var(--acc)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.tag{border:2px solid var(--bd);border-radius:3px;padding:2px 12px;font-weight:700;max-width:62%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pts{font-family:"Russo One",sans-serif;font-size:1.3rem;color:var(--acc)}
+.st{font-size:1.4rem;color:var(--line);margin-right:2px}.st.on{color:var(--acc)}.st.cur{color:var(--pri)}
+button{font:inherit;font-weight:700;background:var(--pri);color:var(--onpri);border:2px solid var(--bd);border-radius:3px;padding:11px 18px;min-height:50px;cursor:pointer;box-shadow:3px 3px 0 var(--bd)}
+button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--bd)}
+button:disabled{opacity:.45;cursor:default}
+button.alt{background:var(--card);color:var(--ink)}
+button.go{background:var(--acc);color:var(--onacc)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.meta{color:var(--mut);font-size:.95rem;display:flex;justify-content:space-between}
+.map{display:grid;grid-template-columns:repeat(6,1fr);max-width:430px;margin:0 auto;border:2px solid var(--bd);background:var(--map)}
+.cell{aspect-ratio:1;border:1px solid var(--line);display:grid;place-items:center;font-size:1.7rem}
+.cell.s{background:rgba(44,122,44,.22)}
+.cell.t{background:rgba(212,87,15,.3);animation:pl 1.4s ease-in-out infinite}
+@keyframes pl{50%{background:rgba(212,87,15,.6)}}
+.q{min-height:56px;display:flex;flex-wrap:wrap;gap:4px;font-size:1.6rem;padding:6px;border:2px dashed var(--bd);background:var(--map)}
+.msg{min-height:1.7em;font-weight:700}.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.paper{font-family:"Courier New",monospace;font-size:1.5rem;letter-spacing:.1em;text-align:center;padding:12px;background:#f7f2dc;color:#262616;border:1px solid #bdb68a;margin:8px 0;word-break:break-word}
+.paper.o{background:#e5ecd0}
+input[type=range]{width:100%;height:38px;accent-color:var(--acc)}
+input[type=text]{font:inherit;width:100%;padding:12px;border:2px solid var(--bd);border-radius:3px;background:var(--map);color:var(--ink);margin:6px 0 14px;font-size:1.15rem}
+.radar{width:210px;height:210px;margin:6px auto;border-radius:50%;position:relative;overflow:hidden;border:4px solid var(--bd);background:repeating-radial-gradient(circle,transparent 0 25px,rgba(255,255,255,.16) 26px 27px),#1f2713;display:grid;place-items:center;font-size:4rem}
+.radar:before{content:"";position:absolute;inset:0;background:conic-gradient(from 0deg,transparent 0 290deg,var(--sw) 360deg)}
+.radar span{position:relative}
+@media (prefers-reduced-motion:no-preference){.radar:before{animation:sw 3s linear infinite}.stamp{animation:stp .45s cubic-bezier(.3,1.6,.5,1)}}
+@keyframes sw{to{transform:rotate(360deg)}}
+@keyframes stp{from{transform:rotate(-6deg) scale(2.2);opacity:0}}
+.nm{text-align:center;font-weight:700}
+.tags{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.tags div{background:var(--map);border:1px solid var(--bd);padding:8px;text-align:center}
+.bits{display:grid;grid-template-columns:repeat(8,1fr);gap:5px}
+.bit{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:.85rem;color:var(--mut)}
+.bit button{width:100%;padding:12px 0;font-size:1.5rem;background:var(--map);color:var(--ink);box-shadow:2px 2px 0 var(--bd)}
+.bit button.on{background:var(--pri);color:var(--onpri)}
+.big{font-size:3rem;text-align:center;font-family:"Russo One",Impact,sans-serif;line-height:1}
+.deb{border-left:8px solid var(--ok)}
+.stamp{display:inline-block;transform:rotate(-6deg);border:3px solid var(--ok);color:var(--ok);font-family:"Russo One",Impact,sans-serif;font-size:1.2rem;padding:0 12px;margin-bottom:8px}
+code{background:var(--map);padding:2px 6px;font-family:"Courier New",monospace;font-size:.92rem}
+ul{padding-left:1.1em}li{margin:.4em 0}
+.lb{padding:0;margin:8px 0;list-style:none}.lb li{display:flex;gap:8px;padding:7px 10px;align-items:center}
+.lb li:nth-child(odd){background:var(--map)}.lb li span:nth-child(2){flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lb li span:first-child{width:1.8em;text-align:center}
+.lb li.me{background:var(--pri);color:var(--onpri);font-weight:700}
+.sec{margin:28px 0 8px}.sec>p{margin:.3em 0 10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid2 .card{margin:0}
+.grid2 p{margin:.3em 0 0;font-size:.95rem;color:var(--mut)}
+.ic{width:40px;height:40px;color:var(--acc);display:block;margin-bottom:6px}
+.pers{display:flex;gap:14px;align-items:center}
+.av{position:relative;width:80px;height:80px;flex:none}.av svg,.av img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover}
+.pers p,.card>p{margin:.5em 0 0}
+.tl{border-left:3px solid var(--bd);margin:10px 0 0 8px;padding-left:18px}.tl>div{position:relative;margin:0 0 16px}
+.tl>div:before{content:"";position:absolute;left:-27px;top:8px;width:12px;height:12px;background:var(--acc);border:2px solid var(--bd)}
+.tl b{font-family:"Russo One",sans-serif;font-size:1.2rem;font-weight:400;color:var(--acc)}.tl p{margin:0}
+.ph{display:block;width:100%;border:2px solid var(--bd);margin:8px 0}
+.src{font-size:.85rem;color:var(--mut)}
+@media (max-width:480px){.grid2{grid-template-columns:1fr}.pers{align-items:flex-start}}
+/* спрощення */
+button{border:0;border-radius:12px;box-shadow:none;padding:13px 20px}
+button:active{transform:none;opacity:.85}
+button.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.bit button{box-shadow:none;border:0}
+.card{border:1px solid var(--line);border-radius:16px}
+.hero{border-radius:16px}.hero:after{display:none}
+.brief{border-left:1px solid var(--line);border-top:5px solid var(--acc)}
+.deb{border-left:1px solid var(--line);border-top:5px solid var(--ok)}
+.tag{border:0;background:var(--card);border-radius:99px;padding:3px 14px}
+.map{border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.q{border:2px dashed var(--line);border-radius:12px}
+.tags div{border:1px solid var(--line);border-radius:12px}
+input[type=text]{border:2px solid var(--line);border-radius:12px}
+.radar{border:3px solid var(--line)}
+.tl{border-left:2px solid var(--line)}.tl>div:before{border-radius:50%;border:3px solid var(--bg)}
+.ph,.paper,.lb li{border-radius:10px}.stamp{border-radius:8px}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}.gal:empty{display:none}.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const app=document.getElementById('app'),$=s=>document.querySelector(s),R=n=>Math.floor(Math.random()*n);
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+let score=0,miss=0,tm,nick='',t0=0;
+const msg=(t,c)=>{const m=$('#msg');if(m){m.textContent=t;m.className='msg '+(c||'')}};
+
+function home(){
+  score=0;
+  app.innerHTML=`<div class="hero">${HS}<h1>Місія: Код</h1><p>Базі потрібен оператор. Чотири завдання, жодної зброї: тільки розум і логіка.</p></div>
+  <div class="card brief"><p style="margin-top:0">Так працюють програмісти. Це і є спеціальність 122 «Комп’ютерні науки». Кожна гра нова, завдання щоразу різні!</p>
+  <label for="nm"><b>Твій позивний (ім’я):</b></label><input id="nm" type="text" maxlength="16" autocomplete="off" placeholder="Наприклад, Орел"><button class="go" id="s">Почати місію</button></div><div id="lbh"></div>`;
+  const inp=$('#nm'),go=()=>{nick=inp.value.trim().slice(0,16);if(nick){score=0;t0=Date.now();mission(0)}};
+  inp.value=nick;$('#s').disabled=!nick;inp.oninput=()=>{$('#s').disabled=!inp.value.trim()};
+  inp.onkeydown=e=>{if(e.key=='Enter')go()};$('#s').onclick=go;renderLB($('#lbh'),null);
+}
+
+const names=['Дрон-розвідник','Перехоплене повідомлення','Радар: свій чи чужий?','Двійковий замок'];
+function mission(n){
+  miss=0;clearInterval(tm);
+  app.innerHTML=`<div class="top"><span class="tag">👤 ${esc(nick)}</span><span class="pts">★ ${score}</span></div>
+  <div>${names.map((_,i)=>`<span class="st ${i<n?'on':i==n?'cur':''}">★</span>`).join('')}<span class="meta" style="display:inline"> завдання ${n+1} з 4</span></div>
+  <h2>${names[n]}</h2><div class="card brief" id="brief"></div><div class="card" id="game"></div><div class="msg" id="msg"></div><div id="deb"></div>`;
+  [m1,m2,m3,m4][n](n);
+}
+const brief=t=>{$('#brief').innerHTML=t};
+function win(n,text){
+  const pts=Math.max(40,100-miss*15);score+=pts;
+  msg('+'+pts+' балів','ok');const last=n==3;
+  $('#deb').innerHTML=`<div class="card deb"><div class="stamp">Виконано</div><p style="margin:0"><b>Що ти щойно зробив:</b> ${text}</p></div>
+  <button class="go" id="nx">${last?'Дізнатись своє звання':'Наступне завдання'}</button>`;
+  $('#nx').onclick=()=>last?finish():mission(n+1);
+  $('#nx').scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+/* 1. Дрон: випадкова карта, гарантовано є шлях */
+function m1(n){
+  const W=6,H=5,D=[[1,0],[-1,0],[0,1],[0,-1]];
+  const gen=()=>{for(;;){
+    const S=[R(W),R(H)],T=[R(W),R(H)];if(Math.abs(S[0]-T[0])+Math.abs(S[1]-T[1])<5)continue;
+    const m=new Set();while(m.size<7){const c=R(W)+','+R(H);if(c!=S+''&&c!=T+'')m.add(c)}
+    const seen=new Set([S+'']),qq=[S];
+    while(qq.length){const[x,y]=qq.shift();D.forEach(([a,b])=>{const X=x+a,Y=y+b,k=X+','+Y;if(X>=0&&Y>=0&&X<W&&Y<H&&!m.has(k)&&!seen.has(k)){seen.add(k);qq.push([X,Y])}})}
+    if(seen.has(T+''))return{S,T,m}}};
+  const {S,T,m}=gen();let q=[],pos=S.slice(),busy=false;
+  brief('<b>Завдання:</b> дрон 🚁 стартує на зеленій клітинці. Доведи його до цілі 🎯 і не наступи на міни 💣. Дрон слухається лише команд, тож склади список кроків. Це і є <b>алгоритм</b>.');
+  $('#game').innerHTML=`<div class="map" id="g"></div><p class="meta" style="margin-bottom:4px">Твій алгоритм:</p><div class="q" id="q"></div>
+  <div class="row"><button data-d="U" aria-label="Вгору">⬆️</button><button data-d="D" aria-label="Вниз">⬇️</button><button data-d="L" aria-label="Вліво">⬅️</button><button data-d="R" aria-label="Вправо">➡️</button>
+  <button class="alt" id="un">Стерти крок</button><button class="alt" id="cl">Очистити</button></div><button class="go" id="run">Запуск</button>`;
+  const A={U:'⬆️',D:'⬇️',L:'⬅️',R:'➡️'},V={U:[0,-1],D:[0,1],L:[-1,0],R:[1,0]};
+  const draw=()=>{let h='';for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+    const d=pos[0]==x&&pos[1]==y,t=x==T[0]&&y==T[1],s=x==S[0]&&y==S[1];
+    h+=`<div class="cell ${t?'t':s?'s':''}">${d?'🚁':t?'🎯':m.has(x+','+y)?'💣':''}</div>`}
+    $('#g').innerHTML=h;$('#q').innerHTML=q.map(c=>A[c]).join('')||'<span class="meta">Тут поки порожньо. Натискай стрілки.</span>'};
+  draw();
+  const fail=t=>{clearInterval(tm);busy=false;miss++;msg(t,'bad');setTimeout(()=>{pos=S.slice();draw()},900)};
+  document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{if(!busy&&q.length<24){q.push(b.dataset.d);draw()}});
+  $('#un').onclick=()=>{if(!busy){q.pop();draw()}};$('#cl').onclick=()=>{if(!busy){q=[];draw()}};
+  $('#run').onclick=()=>{
+    if(busy||!q.length)return;busy=true;pos=S.slice();draw();msg('Дрон летить…');let i=0;
+    tm=setInterval(()=>{
+      if(i>=q.length){clearInterval(tm);busy=false;
+        if(pos+''==T+'')return win(n,'Ти склав <b>алгоритм</b>: чітку послідовність кроків. Так програмісти керують дронами, роботами й іграми. А коли дрон підірвався і ти правив список, це називається <b>налагодження</b>.');
+        return fail('Дрон не дістався цілі. Подивись, де він зупинився, і виправ алгоритм.')}
+      const v=V[q[i++]];pos=[pos[0]+v[0],pos[1]+v[1]];
+      if(pos[0]<0||pos[1]<0||pos[0]>=W||pos[1]>=H)return fail('Дрон вилетів за межі карти! Виправ алгоритм.');
+      draw();if(m.has(pos+''))fail('Бум! Дрон наступив на міну. Знайди помилку в алгоритмі.')
+    },450)};
+}
+
+/* 2. Шифр: випадкове повідомлення й ключ */
+function m2(n){
+  const P=[['ATTACK AT DAWN','Атака на світанку'],['SEND MORE DRONES','Надішліть більше дронів'],['HOLD THE BRIDGE','Утримуйте міст'],['RADIO SILENCE','Радіомовчання'],['ENEMY IS NEAR','Ворог поруч'],['MISSION COMPLETE','Місію виконано'],['SECURE THE BASE','Охороняйте базу'],['CODE RED','Червоний код'],['SEND HELP','Надішліть допомогу'],['FOLLOW ME','За мною']];
+  const [plain,tr]=P[R(P.length)],k0=1+R(25);
+  const sh=(s,k)=>s.replace(/[A-Z]/g,c=>String.fromCharCode((c.charCodeAt(0)-65+k+26)%26+65));
+  const enc=sh(plain,k0);
+  brief('<b>Завдання:</b> розвідка перехопила шифровку ворога. Кожна літера зсунута в алфавіті на однакову кількість кроків. Це число називається <b>ключ</b>. Крути повзунок, поки з’явиться зрозуміле повідомлення.');
+  $('#game').innerHTML=`<div class="meta">Перехоплено:</div><div class="paper">${enc}</div>
+  <label for="k">Ключ: <b id="kv">0</b></label><input id="k" type="range" min="0" max="25" value="0">
+  <div class="meta">Розшифровка:</div><div class="paper o" id="out">${enc}</div>`;
+  let done=false;
+  $('#k').oninput=e=>{const k=+e.target.value;$('#kv').textContent=k;const d=sh(enc,-k);$('#out').textContent=d;
+    if(d==plain&&!done){done=true;$('#k').disabled=true;win(n,`Ти <b>зламав шифр</b>. Повідомлення: «${tr}», ключ був ${k0}. Шифрування вбудоване в месенджери, банківські застосунки й сайти, і програмісти постійно з ним працюють. Справжні шифри складніші, але ідея та сама.`)}};
+}
+
+/* 3. Радар: правило «якщо… і/або… то…», щоразу інше */
+function m3(n){
+  const T=[['🚁','Вертоліт'],['🛩️','Літак'],['🛸','Невідомий дрон'],['📦','Дрон із доставкою'],['🎈','Метеозонд'],['🪂','Парашутист']];
+  const B=[['Зона','дозволена','заборонена','він у дозволеній зоні'],['Висота','нижче ліміту','вище ліміту','він летить нижче ліміту висоти'],['Швидкість','у нормі','завелика','його швидкість у нормі']];
+  const bd=B[R(3)],and=R(2)==0,ok=(s,z)=>and?s&&z:s||z;
+  let O;do{O=Array.from({length:6},()=>[T[R(6)],R(2),R(2)])}while(O.filter(o=>ok(o[1],o[2])).length<2||O.filter(o=>!ok(o[1],o[2])).length<2);
+  brief(`<b>Завдання:</b> ти на радарі, до бази летять об’єкти. Правило оборони: <b>пропускай, якщо є сигнал «свій» ${and?'І':'АБО'} ${bd[3]}</b> (${and?'потрібні обидві умови':'досить однієї умови'}). Інакше вмикай тривогу.`);
+  let i=0,lock=false;
+  const show=()=>{const [[e,nm],s,z]=O[i];
+    $('#game').innerHTML=`<div class="meta"><span>Об’єкт ${i+1} з ${O.length}</span></div><div class="radar"><span>${e}</span></div><div class="nm">${nm}</div>
+    <div class="tags"><div>Сигнал «свій»<br><b>${s?'✅ є':'❌ немає'}</b></div><div>${bd[0]}<br><b>${z?'✅ '+bd[1]:'⛔ '+bd[2]}</b></div></div>
+    <div class="two"><button id="pass">Пропустити</button><button class="go" id="alarm">Тривога!</button></div>`;
+    const pick=allow=>{if(lock)return;const g=ok(s,z),n2=s+z;
+      const why=g?(and?'Обидві умови виконано, тож пропускаємо.':'Досить однієї умови, а вона є, тож пропускаємо.'):(n2==0?'Жодної умови не виконано, тож тривога.':'Виконано лише одну умову, а потрібні обидві. Тож тривога.');
+      if(allow!=g){miss++;msg('Ні. '+why,'bad');return}
+      msg('Вірно! '+why,'ok');lock=true;
+      setTimeout(()=>{lock=false;msg('');if(++i<O.length)show();else win(n,`Ти виконував логіку <b>«якщо … ${and?'і':'або'} … то …»</b>. Так працюють системи доступу, ігри й застосунки. Програмісти записують таке правило кодом: <code>if signal ${and?'and':'or'} ${['zone','low_altitude','speed_ok'][B.indexOf(bd)]}: allow()</code>. Ти робив те саме, тільки в голові.`)},1200)};
+    $('#pass').onclick=()=>pick(true);$('#alarm').onclick=()=>pick(false)};
+  show();
+}
+
+/* 4. Двійковий замок: випадкові числа */
+function m4(n){
+  brief('<b>Завдання:</b> замок бази відкривається числом, а комп’ютер знає лише <b>0 і 1</b>. Кожна клітинка має «вагу». Вмикай клітинки так, щоб сума ваг дорівнювала потрібному числу.');
+  const T=[1+R(15),16+R(48),64+R(190)];let ti=0,bits=Array(8).fill(0);const w=[128,64,32,16,8,4,2,1];
+  const sum=()=>bits.reduce((a,b,i)=>a+b*w[i],0);
+  const draw=()=>{$('#game').innerHTML=`<div class="meta" style="justify-content:center">Потрібне число (замок ${ti+1} з 3)</div><div class="big">${T[ti]}</div>
+   <div class="bits">${w.map((x,i)=>`<div class="bit"><span>${x}</span><button data-i="${i}" class="${bits[i]?'on':''}" aria-pressed="${!!bits[i]}">${bits[i]}</button></div>`).join('')}</div>
+   <p class="meta" style="justify-content:center">Зараз у тебе: <b>&nbsp;${sum()}</b></p>`;
+    document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{bits[+b.dataset.i]^=1;draw();
+      if(sum()==T[ti]){if(++ti<T.length){msg('Замок '+ti+' відкрито! Далі.','ok');bits=Array(8).fill(0);setTimeout(()=>{msg('');draw()},900)}
+        else{document.querySelectorAll('#game button').forEach(x=>x.disabled=true);win(n,'Ти «говорив» мовою комп’ютера: будь-яке число, текст чи фото всередині — рядки з нулів і одиниць. Розуміти, як усе влаштовано всередині, — база для кожного програміста.')}}})};
+  draw();
+}
+
+/* Список лідерів (зберігається на цьому пристрої) */
+const KEY='mk_lb',loadLB=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}};
+function saveLB(){const e={n:nick,s:score,t:Math.round((Date.now()-t0)/1000),id:Date.now()};
+  try{const l=loadLB();l.push(e);l.sort((a,b)=>b.s-a.s||a.t-b.t);localStorage.setItem(KEY,JSON.stringify(l.slice(0,100)))}catch(x){}return e}
+function renderLB(el,me){
+  const all=loadLB(),l=all.slice(0,10),tf=t=>Math.floor(t/60)+':'+String(t%60).padStart(2,'0'),md=['🥇','🥈','🥉'];
+  const pos=me?all.findIndex(e=>e.id==me.id)+1:0;
+  el.innerHTML=`<div class="card"><b style="font-size:1.25rem">🏆 Список лідерів</b>`+(l.length?`<ul class="lb">`+l.map((e,i)=>`<li class="${me&&e.id==me.id?'me':''}"><span>${md[i]||i+1}</span><span>${esc(e.n)}</span><span>${e.s} б · ${tf(e.t)}</span></li>`).join('')+`</ul>`:`<p class="meta">Поки ніхто не грав. Стань першим!</p>`)+(pos>10?`<p>Твоє місце: <b>${pos}</b></p>`:'')+(l.length?`<button class="alt" id="rs">Очистити список</button>`:'')+`</div>`;
+  const r=el.querySelector('#rs');if(r){let a=false;r.onclick=()=>{if(!a){a=true;r.textContent='Точно? Натисни ще раз';return}try{localStorage.removeItem(KEY)}catch(x){}renderLB(el,me)}}
+}
+
+const HS=`<svg class="hs" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="#e4dfc6" stroke-width="2.5"><circle cx="60" cy="60" r="54"/><circle cx="60" cy="60" r="36"/><circle cx="60" cy="60" r="18"/><path d="M60 6v108M6 60h108" opacity=".4"/></g><path d="M60 60 100 21A54 54 0 0 1 114 60Z" fill="#e8742a" opacity=".6"/><g fill="#fff"><circle cx="88" cy="40" r="5"/><circle cx="38" cy="80" r="4"/></g></svg>`;
+const ic=p=>`<svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const AREAS=[
+['<path d="M18 14 8 24l10 10M30 14l10 10-10 10"/>','Програмування','Пишемо код для застосунків, сайтів, ботів і систем керування. Це основа всього.'],
+['<rect x="14" y="5" width="20" height="38" rx="4"/><path d="M21 37h6"/>','Розробка застосунків','Створюємо мобільні й веб-застосунки та сервіси, якими щодня користуються люди.'],
+['<circle cx="12" cy="24" r="4"/><circle cx="36" cy="11" r="4"/><circle cx="36" cy="37" r="4"/><path d="M16 24h8l8-11M24 24l8 13"/>','Штучний інтелект','Вчимо моделі розпізнавати об’єкти на знімках і допомагати ухвалювати рішення.'],
+['<ellipse cx="24" cy="12" rx="14" ry="6"/><path d="M10 12v12c0 3 6 6 14 6s14-3 14-6V12M10 24v12c0 3 6 6 14 6s14-3 14-6V24"/>','Дані та бази даних','Збираємо, зберігаємо й аналізуємо великі обсяги інформації, наприклад з радарів і дронів.'],
+['<circle cx="24" cy="24" r="17"/><path d="M7 24h34M24 7c-8 9-8 25 0 34M24 7c8 9 8 25 0 34"/>','Мережі та системи','Розбираємось, як пристрої й сервери обмінюються даними та не втрачають зв’язок.'],
+['<rect x="7" y="9" width="34" height="30" rx="4"/><path d="M14 20l5 5-5 5M24 31h10"/>','Тестування й надійність','Перевіряємо, щоб система не підвела в потрібну мить: шукаємо баги до того, як вони зашкодять.']];
+const TL=[
+['1918','Інститут вважає початком своєї історії 29 січня 1918 року, день бою під Крутами.'],
+['1950','У Києві запускають МЕСМ, першу електронну обчислювальну машину в СРСР і континентальній Європі. Комп’ютерні науки в Україні мають давнє коріння.'],
+['2001','Створено Військовий інститут телекомунікацій та інформатизації на базі київського військового інституту управління і зв’язку та військового інституту КПІ.'],
+['2015','Волонтери з «Аеророзвідки» починають розробку DELTA. До неї як студент ВІТІ долучається Артем Мартиненко.'],
+['2016','Формується військова частина А2724, де продукт DELTA розвивається далі.'],
+['2018','Інституту присвоєно ім’я Героїв Крут.'],
+['2019','Затверджено державний стандарт для бакалаврів за спеціальністю 122 «Комп’ютерні науки».'],
+['2020','Курсантська команда ВІТІ MITI Hedgehogs на чолі з Дмитром Тесловим виборює друге місце на NATO TIDE Hackathon у Мюнхені.'],
+['2024','DELTA офіційно вводять в експлуатацію для підрозділів Сил оборони.'],
+['2026','Команда ВІТІ перемагає на NATO TIDE Hackathon. У вересні Олексій Коваленко стає командувачем Військ зв’язку та кібербезпеки, а Артем Мартиненко заступником головнокомандувача ЗСУ з цифровізації.']];
+const P=(i,f,n,r,t)=>`<div class="card"><div class="pers"><div class="av"><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="39" style="fill:var(--hero)"/><text x="42" y="53" text-anchor="middle" font-family="Russo One,Impact,sans-serif" font-size="30" fill="#fff">${i}</text></svg><img src="photos/${f}.jpg" alt="${n}" onerror="this.remove()"></div><div><h3>${n}</h3><span class="src">${r}</span></div></div><p>${t}</p></div>`;
+const PT=(f,n,r,t,cap)=>`<div class="card"><h3>${n}</h3><img class="ph" src="photos/${f}.jpg" alt="${cap||n}" onerror="this.remove()"><span class="src">${r}</span><p>${t}</p></div>`;
+function finish(){
+  const me=saveLB();
+  app.innerHTML=`<div class="hero">${HS}<h1>Дякуємо, що пограли!</h1><p>${esc(nick)}, базу врятовано, ти набрав ${score} балів. За кілька хвилин ти спробував те, чим ми займаємось щодня.</p></div>
+  <div class="card" style="text-align:center"><h3>Поділитися грою</h3><p>Відскануй QR-код камерою телефона — гра відкриється у браузері.</p><img class="ph" src="qr.png" alt="QR-код для відкриття гри" style="max-width:220px;margin:0 auto"><p class="src">Або відкрий: <a href="https://yuriromanchuk.github.io/misia-kod/">yuriromanchuk.github.io/misia-kod</a></p></div>
+  <div id="lbf"></div>
+  <div class="card brief"><b>Що було в грі:</b><ul><li>🚁 Дрон: <b>алгоритми й програмування</b></li><li>🔐 Шифровка: <b>шифрування в програмах</b></li><li>📡 Радар: <b>логіка «якщо… то…»</b></li><li>🔢 Замок: <b>як комп’ютер зберігає дані</b></li></ul></div>
+  <div class="sec"><h2>Чим займається спеціальність 122</h2><p>Комп’ютерні науки — це вміння змусити комп’ютер розв’язувати реальні задачі. Це набагато більше, ніж просто «писати код». Основні напрями:</p>
+  <div class="grid2">${AREAS.map(a=>`<div class="card">${ic(a[0])}<h3>${a[1]}</h3><p>${a[2]}</p></div>`).join('')}</div></div>
+  <div class="sec"><h2>Наші люди та випускники</h2>
+  ${P('ОК','kovalenko','Олексій Коваленко','командувач Військ зв’язку та кібербезпеки','Очолював ВІТІ, а з 2023 року виконував обов’язки командувача Військ зв’язку та кібербезпеки. 15 вересня 2026 року Президент призначив його командувачем цього роду військ.')}
+  ${P('АМ','martynenko','Артем Мартиненко','архітектор системи DELTA','У 2015 році, ще студентом ВІТІ, він долучився до волонтерської розробки DELTA, а згодом став головним архітектором системи. У 2024 році потрапив до рейтингу Forbes «30 до 30». У вересні 2026-го став заступником головнокомандувача ЗСУ з цифровізації.')}
+  ${PT('teslov','Дмитро Теслов','капітан MITI Hedgehogs, випускник ВІТІ','Ще курсантом ВІТІ очолив команду MITI Hedgehogs на NATO TIDE Hackathon 2020 у Мюнхені. Команда посіла друге місце серед команд країн НАТО й отримала номінацію «Інноваційний підхід у використанні машинного навчання» за систему, що в реальному часі розпізнає команди в аудіопотоці. Рішення відзначили як гідне презентації на конференції CWIX. Саме з таких команд виростають офіцери-програмісти, які розвивають військові ІТ-системи, зокрема DELTA.','Команда MITI Hedgehogs на NATO TIDE Hackathon 2020')}
+  ${P('АП','piskun','Андрій Піскун','випускник ВІТІ, експерт з е-урядування','Закінчив ВІТІ (тоді у складі НТУУ «КПІ») за спеціальністю «Програмне забезпечення автоматизованих систем». Понад 15 років проєктує та впроваджує інформаційні системи: був радником Голови Державного агентства з питань електронного урядування, очолював державні ІТ-центри, нині — старший експерт Академії електронного урядування (eGA).')}
+  <div class="card"><h3>Перше місце на хакатоні НАТО</h3><img class="ph" src="photos/hackathon.jpg" alt="Команда JAM Team на NATO TIDE Hackathon 2026" onerror="this.remove()"><p>У березні 2026 року команда ВІТІ JAM Team виграла NATO TIDE Hackathon в Ісландії серед 33 команд із понад 15 країн. Вона створила ШІ-систему ODIN, яка збирає розвідувальні дані з різних джерел і допомагає командиру швидше ухвалювати рішення.</p><p><b>Склад JAM Team:</b> Євгеній Редзюк, Олександр Сачук, Дмитро Устинов, Ілля Цюняк — офіцери кафедри комп’ютерних наук та інтелектуальних технологій.</p><p>Раніше команди ВІТІ вже ставали переможцями цього хакатону, а курсанти привозили нагороди з міжнародних змагань, зокрема з Південної Кореї.</p></div>
+  <div class="card"><h3>DELTA: система, що народилась у нашій спільноті</h3>
+  <p>Це система ситуаційної обізнаності: дані з аеророзвідки, дронів, радарів та інших джерел збираються на одній карті, щоб командир швидко бачив обстановку. Нею користується понад 90% підрозділів. Крім карти, до екосистеми входять відеострімінг, платформа штучного інтелекту Avengers та протокол UA Drone ID для захищеного обміну даними з дронами.</p></div>
+  <div class="card"><h3>Репутація</h3><p>У ВІТІ з гордістю кажуть, що багато найкращих програмістів і девопсів у війську — це їхні випускники.</p></div></div>
+  <div class="gal">${[1,2,3,4,5,6].map(i=>`<img src="photos/photo${i}.jpg" alt="" onerror="this.remove()">`).join('')}</div>
+  <div class="sec"><h2>Історія</h2><img class="ph" src="photos/viti.jpg" alt="ВІТІ" onerror="this.remove()"><div class="tl">${TL.map(t=>`<div><b>${t[0]}</b><p>${t[1]}</p></div>`).join('')}</div></div>
+  <div class="sec"><h2>Джерела та фото</h2><div class="card"><p class="src">Фото: ВІТІ ім. Героїв Крут (mitit.mil.gov.ua, архів), Міністерство оборони України (mod.gov.ua), АрміяInform, DOU, Militarnyi. Інформація: офіційні сайти ВІТІ та Міноборони, DOU, Forbes.ua, АрміяInform, BBC News Україна.</p></div></div>
+  <div class="card brief"><h3>Є запитання?</h3><p>Підходь до нас і питай: розкажемо про навчання, вступ і службу. Дякуємо за увагу й гру!</p></div>
+  <button class="go" id="again">Наступний гравець</button>`;
+  renderLB($('#lbf'),me);$('#again').onclick=()=>{nick='';home()};
+}
+home();
+</script>
+</body>
+</html>
